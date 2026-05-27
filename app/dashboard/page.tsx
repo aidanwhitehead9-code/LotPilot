@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 type Status = 'right' | 'lower' | 'raise'
 
 interface Vehicle {
@@ -38,13 +40,21 @@ export default function DashboardPage() {
       <div className="max-w-5xl mx-auto px-8 py-10">
 
         {/* Header */}
-        <div className="mb-8">
-          <h1 className="text-2xl font-semibold text-gray-900 tracking-tight">
-            Inventory Pricing
-          </h1>
-          <p className="text-sm text-gray-500 mt-1">
-            8 vehicles · last scanned 12 minutes ago
-          </p>
+        <div className="flex items-start justify-between mb-8">
+          <div>
+            <h1 className="text-2xl font-semibold text-gray-900 tracking-tight">
+              Inventory Pricing
+            </h1>
+            <p className="text-sm text-gray-500 mt-1">
+              8 vehicles · last scanned 12 minutes ago
+            </p>
+          </div>
+          <Link
+            href="/dashboard/add"
+            className="px-4 py-2 text-sm font-medium text-white bg-gray-900 rounded-md hover:bg-gray-700 transition-colors"
+          >
+            + Add vehicle
+          </Link>
         </div>
 
         {/* Status cards */}
