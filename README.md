@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LotPilot
 
-## Getting Started
+Inventory pricing dashboard for independent car dealerships. Automatically fetches market comps from MarketCheck and suggests whether to raise, lower, or hold each vehicle's listed price.
 
-First, run the development server:
+## Tech stack
+
+- **Next.js 15** (App Router, server + client components)
+- **Supabase** (Postgres database, auth, row-level security)
+- **MarketCheck API** (US market comp data, converted to CAD)
+- **Tailwind CSS** (dark mode via class strategy)
+- **Vercel** (deployment)
+
+## Environment variables
+
+Copy `.env.example` to `.env.local` and fill in your values:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env.local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Variable | Where to find it |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase dashboard → Project Settings → API |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase dashboard → Project Settings → API |
+| `MARKETCHECK_API_KEY` | MarketCheck developer portal |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Local development
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+npm run dev
+```
 
-## Learn More
+Open [http://localhost:3000](http://localhost:3000).
 
-To learn more about Next.js, take a look at the following resources:
+## Database setup
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Run the following in your Supabase SQL editor to enable row-level security:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```sql
+ALTER TABLE vehicles ENABLE ROW LEVEL SECURITY;
 
-## Deploy on Vercel
+CREATE POLICY "Users can view their own vehicles"
+  ON vehicles FOR SELECT USING (auth.uid() = user_id);
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+CREATE POLICY "Users can insert their own vehicles"
+  ON vehicles FOR INSERT WITH CHECK (auth.uid() = user_id);
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+CREATE POLICY "Users can update their own vehicles"
+  ON vehicles FOR UPDATE USING (auth.uid() = user_id);
+
+CREATE POLICY "Users can delete their own vehicles"
+  ON vehicles FOR DELETE USING (auth.uid() = user_id);
+```
+
+## Deploy to Vercel
+
+1. Push this repo to GitHub
+2. Go to [vercel.com](https://vercel.com) → New Project → Import your GitHub repo
+3. Add the three environment variables listed above in the Vercel dashboard
+4. Click **Deploy**
+
+Vercel handles HTTPS and HTTP→HTTPS redirects automatically.
+
+## Key notes
+
+- MarketCheck returns **USD asking prices** from US dealers near Niagara (43.16, -79.25). Converted to CAD with `USD_TO_CAD = 1.38` × `CANADIAN_MARKET_ADJUSTMENT = 0.85`.
+- Pricing status uses a **±3% band** (`PRICED_RIGHT_BAND` in `lib/pricing/calculator.ts`).
+- MarketCheck free tier: 500 calls/month at 5 calls/second. Refresh processes vehicles sequentially with 300ms gaps.
