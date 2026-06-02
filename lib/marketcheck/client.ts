@@ -1,4 +1,7 @@
 const MC_BASE = 'https://mc-api.marketcheck.com/v2/search/car/active'
+// TODO: convert user's postal_code (stored in user.user_metadata.postal_code) to lat/lng via
+// a free geocoding API (e.g. https://nominatim.openstreetmap.org/search?postalcode=L2G3Y1&country=CA&format=json)
+// and use those coordinates here instead of the hardcoded Niagara defaults.
 const DEFAULT_LAT = 43.16  // Niagara region (closest US dealers are within radius)
 const DEFAULT_LNG = -79.25
 

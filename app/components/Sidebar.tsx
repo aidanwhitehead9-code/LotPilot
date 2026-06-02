@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
+import ThemeToggle from '@/app/components/ThemeToggle'
 
 const navItems = [
   {
@@ -46,14 +47,12 @@ export default function Sidebar() {
 
   return (
     <>
-      {/* ── Top bar ─────────────────────────────────────────────────────────
-          Sticky in normal flow — gives the hamburger a permanent home
-          without floating over any page content. h-11 = 44px.          */}
-      <div className="sticky top-0 z-30 h-11 bg-white border-b border-gray-200 flex items-center px-3 gap-2.5">
+      {/* ── Top bar ─────────────────────────────────────────────────────────── */}
+      <div className="sticky top-0 z-30 h-11 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 flex items-center px-3 gap-2.5">
         <button
           onClick={() => setIsOpen(prev => !prev)}
           aria-label={isOpen ? 'Close menu' : 'Open menu'}
-          className="flex items-center justify-center w-9 h-9 rounded-lg bg-gray-50 text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition-colors duration-100"
+          className="flex items-center justify-center w-9 h-9 rounded-lg bg-gray-50 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-gray-100 transition-colors duration-100"
         >
           {isOpen ? (
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
@@ -68,12 +67,11 @@ export default function Sidebar() {
             </svg>
           )}
         </button>
-        <span className="text-sm font-semibold text-gray-900 tracking-tight">LotPilot</span>
+        <span className="text-sm font-semibold text-gray-900 dark:text-gray-100 tracking-tight flex-1">LotPilot</span>
+        <ThemeToggle />
       </div>
 
-      {/* ── Backdrop ────────────────────────────────────────────────────────
-          Inline opacity/pointerEvents — never relies on Tailwind JIT
-          generating a conditional class from a template literal.        */}
+      {/* ── Backdrop ─────────────────────────────────────────────────────────── */}
       <div
         onClick={close}
         className="fixed inset-0 z-40 bg-black/20 transition-opacity duration-200"
@@ -83,15 +81,13 @@ export default function Sidebar() {
         }}
       />
 
-      {/* ── Sidebar panel ───────────────────────────────────────────────────
-          Inline transform for the same reason — guaranteed closed on load,
-          guaranteed to animate correctly in both directions.             */}
+      {/* ── Sidebar panel ────────────────────────────────────────────────────── */}
       <aside
-        className="fixed inset-y-0 left-0 z-50 w-56 bg-white border-r border-gray-200 shadow-xl flex flex-col transition-transform duration-200 ease-in-out"
+        className="fixed inset-y-0 left-0 z-50 w-56 bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-800 shadow-xl flex flex-col transition-transform duration-200 ease-in-out"
         style={{ transform: isOpen ? 'translateX(0)' : 'translateX(-100%)' }}
       >
-        <div className="h-14 px-5 flex items-center border-b border-gray-100 shrink-0">
-          <span className="text-sm font-semibold text-gray-900 tracking-tight">LotPilot</span>
+        <div className="h-14 px-5 flex items-center border-b border-gray-100 dark:border-gray-800 shrink-0">
+          <span className="text-sm font-semibold text-gray-900 dark:text-gray-100 tracking-tight">LotPilot</span>
         </div>
 
         <nav className="flex-1 p-3 pt-4 space-y-0.5">
@@ -108,8 +104,8 @@ export default function Sidebar() {
                 className={[
                   'flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-colors duration-100',
                   isActive
-                    ? 'bg-gray-100 text-gray-900 font-medium'
-                    : 'text-gray-500 hover:text-gray-800 hover:bg-gray-50',
+                    ? 'bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-100 font-medium'
+                    : 'text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800',
                 ].join(' ')}
               >
                 <span className="shrink-0">{item.icon}</span>

@@ -54,6 +54,12 @@ function toCondition(c: string | null | undefined): Condition {
   return (CONDITIONS as readonly string[]).includes(cap) ? (cap as Condition) : 'Good'
 }
 
+const inputCls = 'w-full text-sm border border-gray-200 dark:border-gray-700 rounded-lg px-4 py-2.5 text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-800 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-gray-300 dark:focus:ring-gray-600'
+const selectCls = 'w-full text-sm border border-gray-200 dark:border-gray-700 rounded-lg px-4 py-2.5 text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-gray-300 dark:focus:ring-gray-600'
+const labelCls = 'block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1.5'
+const sectionCls = 'bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-lg px-6 py-5'
+const sectionHeadingCls = 'text-sm font-semibold text-gray-700 dark:text-gray-400 uppercase tracking-wide mb-4'
+
 export default function VehicleForm({ vehicleId, initialData }: Props) {
   const router = useRouter()
   const isEditMode = !!vehicleId
@@ -247,10 +253,10 @@ export default function VehicleForm({ vehicleId, initialData }: Props) {
     <div className="max-w-3xl mx-auto px-8 py-10">
 
         <div className="mb-8">
-          <h1 className="text-2xl font-semibold text-gray-900 tracking-tight">
+          <h1 className="text-2xl font-semibold text-gray-900 dark:text-gray-100 tracking-tight">
             {isEditMode ? 'Edit vehicle' : 'Add vehicle'}
           </h1>
-          <p className="text-sm text-gray-500 mt-1">
+          <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
             {isEditMode
               ? 'Update the vehicle details below.'
               : 'Enter the vehicle details to add it to your inventory.'}
@@ -260,12 +266,12 @@ export default function VehicleForm({ vehicleId, initialData }: Props) {
         <form onSubmit={handleSubmit} className="space-y-6">
 
           {/* Vehicle identification */}
-          <section className="bg-white border border-gray-200 rounded-lg px-6 py-5">
-            <h2 className="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-4">Vehicle identification</h2>
+          <section className={sectionCls}>
+            <h2 className={sectionHeadingCls}>Vehicle identification</h2>
 
             <div className="grid grid-cols-3 gap-4 mb-4">
               <div>
-                <label className="block text-xs font-medium text-gray-600 mb-1.5">
+                <label className={labelCls}>
                   Year <span className="text-red-400">*</span>
                 </label>
                 <input
@@ -275,11 +281,11 @@ export default function VehicleForm({ vehicleId, initialData }: Props) {
                   placeholder="e.g. 2021"
                   min={1990}
                   max={2027}
-                  className="w-full text-sm border border-gray-200 rounded-lg px-4 py-2.5 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-300"
+                  className={inputCls}
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-gray-600 mb-1.5">
+                <label className={labelCls}>
                   Make <span className="text-red-400">*</span>
                 </label>
                 <input
@@ -287,11 +293,11 @@ export default function VehicleForm({ vehicleId, initialData }: Props) {
                   value={make}
                   onChange={e => setMake(e.target.value)}
                   placeholder="e.g. Toyota"
-                  className="w-full text-sm border border-gray-200 rounded-lg px-4 py-2.5 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-300"
+                  className={inputCls}
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-gray-600 mb-1.5">
+                <label className={labelCls}>
                   Model <span className="text-red-400">*</span>
                 </label>
                 <input
@@ -299,24 +305,24 @@ export default function VehicleForm({ vehicleId, initialData }: Props) {
                   value={model}
                   onChange={e => setModel(e.target.value)}
                   placeholder="e.g. RAV4 XLE"
-                  className="w-full text-sm border border-gray-200 rounded-lg px-4 py-2.5 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-300"
+                  className={inputCls}
                 />
               </div>
             </div>
 
             <div className="mb-4">
-              <label className="block text-xs font-medium text-gray-600 mb-1.5">Trim</label>
+              <label className={labelCls}>Trim</label>
               <input
                 type="text"
                 value={trim}
                 onChange={e => setTrim(e.target.value)}
                 placeholder="e.g. M Sport, EX-L  (optional)"
-                className="w-full text-sm border border-gray-200 rounded-lg px-4 py-2.5 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-300"
+                className={inputCls}
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-gray-600 mb-1.5">VIN</label>
+              <label className={labelCls}>VIN</label>
               <div className="flex gap-3">
                 <input
                   type="text"
@@ -324,13 +330,13 @@ export default function VehicleForm({ vehicleId, initialData }: Props) {
                   onChange={e => { setVin(e.target.value.toUpperCase()); setVinMessage(null) }}
                   placeholder="17-character VIN"
                   maxLength={17}
-                  className="flex-1 font-mono text-sm border border-gray-200 rounded-lg px-4 py-2.5 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-300"
+                  className={`flex-1 font-mono text-sm border border-gray-200 dark:border-gray-700 rounded-lg px-4 py-2.5 text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-800 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-gray-300 dark:focus:ring-gray-600`}
                 />
                 <button
                   type="button"
                   onClick={decodeVin}
                   disabled={decoding}
-                  className="shrink-0 text-sm font-medium border border-gray-200 text-gray-700 px-4 py-2.5 rounded-lg hover:bg-gray-50 transition-colors duration-150 disabled:opacity-50"
+                  className="shrink-0 text-sm font-medium border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 px-4 py-2.5 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors duration-150 disabled:opacity-50"
                 >
                   {decoding ? 'Decoding…' : 'Decode VIN'}
                 </button>
@@ -340,17 +346,17 @@ export default function VehicleForm({ vehicleId, initialData }: Props) {
                   {vinMessage.text}
                 </p>
               ) : (
-                <p className="text-xs text-gray-400 mt-1.5">Optional — paste a VIN to auto-fill year/make/model</p>
+                <p className="text-xs text-gray-400 dark:text-gray-500 mt-1.5">Optional — paste a VIN to auto-fill year/make/model</p>
               )}
             </div>
           </section>
 
           {/* Listing details */}
-          <section className="bg-white border border-gray-200 rounded-lg px-6 py-5">
-            <h2 className="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-4">Listing details</h2>
+          <section className={sectionCls}>
+            <h2 className={sectionHeadingCls}>Listing details</h2>
             <div className="grid grid-cols-3 gap-4 mb-4">
               <div>
-                <label className="block text-xs font-medium text-gray-600 mb-1.5">
+                <label className={labelCls}>
                   Listed price (CAD) <span className="text-red-400">*</span>
                 </label>
                 <div className="relative">
@@ -361,23 +367,23 @@ export default function VehicleForm({ vehicleId, initialData }: Props) {
                     onChange={e => setListedPrice(e.target.value)}
                     placeholder="e.g. 32995"
                     min={0}
-                    className="w-full text-sm border border-gray-200 rounded-lg pl-8 pr-4 py-2.5 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-300"
+                    className="w-full text-sm border border-gray-200 dark:border-gray-700 rounded-lg pl-8 pr-4 py-2.5 text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-800 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-gray-300 dark:focus:ring-gray-600"
                   />
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-medium text-gray-600 mb-1.5">Mileage (km)</label>
+                <label className={labelCls}>Mileage (km)</label>
                 <input
                   type="number"
                   value={mileageKm}
                   onChange={e => setMileageKm(e.target.value)}
                   placeholder="e.g. 42000"
                   min={0}
-                  className="w-full text-sm border border-gray-200 rounded-lg px-4 py-2.5 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-300"
+                  className={inputCls}
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-gray-600 mb-1.5">
+                <label className={labelCls}>
                   Date acquired <span className="text-red-400">*</span>
                 </label>
                 <input
@@ -385,44 +391,44 @@ export default function VehicleForm({ vehicleId, initialData }: Props) {
                   value={acquiredAt}
                   onChange={e => setAcquiredAt(e.target.value)}
                   max={todayDateString()}
-                  className="w-full text-sm border border-gray-200 rounded-lg px-4 py-2.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-gray-300"
+                  className={inputCls}
                 />
               </div>
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-medium text-gray-600 mb-1.5">Exterior color</label>
+                <label className={labelCls}>Exterior color</label>
                 <input
                   type="text"
                   value={exteriorColor}
                   onChange={e => setExteriorColor(e.target.value)}
                   placeholder="e.g. Pearl White"
-                  className="w-full text-sm border border-gray-200 rounded-lg px-4 py-2.5 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-300"
+                  className={inputCls}
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-gray-600 mb-1.5">Interior</label>
+                <label className={labelCls}>Interior</label>
                 <input
                   type="text"
                   value={interior}
                   onChange={e => setInterior(e.target.value)}
                   placeholder="e.g. Black leather"
-                  className="w-full text-sm border border-gray-200 rounded-lg px-4 py-2.5 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-300"
+                  className={inputCls}
                 />
               </div>
             </div>
           </section>
 
           {/* History */}
-          <section className="bg-white border border-gray-200 rounded-lg px-6 py-5">
-            <h2 className="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-4">History</h2>
+          <section className={sectionCls}>
+            <h2 className={sectionHeadingCls}>History</h2>
             <div className="grid grid-cols-3 gap-4">
               <div>
-                <label className="block text-xs font-medium text-gray-600 mb-1.5">Carfax status</label>
+                <label className={labelCls}>Carfax status</label>
                 <select
                   value={carfaxStatus}
                   onChange={e => setCarfaxStatus(e.target.value)}
-                  className="w-full text-sm border border-gray-200 rounded-lg px-4 py-2.5 text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-gray-300"
+                  className={selectCls}
                 >
                   <option>Clean</option>
                   <option>Minor accident</option>
@@ -431,22 +437,22 @@ export default function VehicleForm({ vehicleId, initialData }: Props) {
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-medium text-gray-600 mb-1.5">Previous owners</label>
+                <label className={labelCls}>Previous owners</label>
                 <input
                   type="number"
                   value={previousOwners}
                   onChange={e => setPreviousOwners(e.target.value)}
                   min={0}
                   placeholder="e.g. 2"
-                  className="w-full text-sm border border-gray-200 rounded-lg px-4 py-2.5 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-300"
+                  className={inputCls}
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-gray-600 mb-1.5">Service records</label>
+                <label className={labelCls}>Service records</label>
                 <select
                   value={serviceRecords}
                   onChange={e => setServiceRecords(e.target.value)}
-                  className="w-full text-sm border border-gray-200 rounded-lg px-4 py-2.5 text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-gray-300"
+                  className={selectCls}
                 >
                   <option>Full history</option>
                   <option>Partial history</option>
@@ -457,8 +463,8 @@ export default function VehicleForm({ vehicleId, initialData }: Props) {
           </section>
 
           {/* Condition */}
-          <section className="bg-white border border-gray-200 rounded-lg px-6 py-5">
-            <h2 className="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-4">Condition</h2>
+          <section className={sectionCls}>
+            <h2 className={sectionHeadingCls}>Condition</h2>
 
             <div className="grid grid-cols-3 gap-3 mb-5">
               {CONDITIONS.map(c => (
@@ -469,11 +475,11 @@ export default function VehicleForm({ vehicleId, initialData }: Props) {
                   className={`rounded-lg border px-5 py-4 text-left transition-colors duration-100 ${
                     condition === c
                       ? 'border-gray-900 bg-gray-900 text-white'
-                      : 'border-gray-200 bg-white text-gray-700 hover:border-gray-300'
+                      : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:border-gray-300 dark:hover:border-gray-600'
                   }`}
                 >
                   <p className="font-medium text-sm">{c}</p>
-                  <p className={`text-xs mt-1 ${condition === c ? 'text-gray-300' : 'text-gray-400'}`}>
+                  <p className={`text-xs mt-1 ${condition === c ? 'text-gray-300' : 'text-gray-400 dark:text-gray-500'}`}>
                     {c === 'Excellent' && 'Like new, no visible wear'}
                     {c === 'Good' && 'Minor wear, fully functional'}
                     {c === 'Fair' && 'Visible wear or known issues'}
@@ -482,7 +488,7 @@ export default function VehicleForm({ vehicleId, initialData }: Props) {
               ))}
             </div>
 
-            <p className="text-xs font-medium text-gray-600 mb-3">Known issues</p>
+            <p className="text-xs font-medium text-gray-600 dark:text-gray-400 mb-3">Known issues</p>
             <div className="grid grid-cols-2 gap-2.5">
               {KNOWN_ISSUES.map(issue => (
                 <label key={issue} className="flex items-center gap-2.5 cursor-pointer select-none">
@@ -490,34 +496,34 @@ export default function VehicleForm({ vehicleId, initialData }: Props) {
                     type="checkbox"
                     checked={checkedIssues.has(issue)}
                     onChange={() => toggleIssue(issue)}
-                    className="w-4 h-4 rounded border-gray-300 accent-gray-900 cursor-pointer"
+                    className="w-4 h-4 rounded border-gray-300 dark:border-gray-600 accent-gray-900 cursor-pointer"
                   />
-                  <span className="text-sm text-gray-700">{issue}</span>
+                  <span className="text-sm text-gray-700 dark:text-gray-300">{issue}</span>
                 </label>
               ))}
             </div>
           </section>
 
           {/* Notes */}
-          <section className="bg-white border border-gray-200 rounded-lg px-6 py-5">
-            <h2 className="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-4">Notes</h2>
+          <section className={sectionCls}>
+            <h2 className={sectionHeadingCls}>Notes</h2>
             <textarea
               value={notes}
               onChange={e => setNotes(e.target.value)}
               rows={4}
               placeholder="Any additional details about this vehicle…"
-              className="w-full text-sm border border-gray-200 rounded-lg px-4 py-2.5 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-300 resize-none"
+              className="w-full text-sm border border-gray-200 dark:border-gray-700 rounded-lg px-4 py-2.5 text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-800 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-gray-300 dark:focus:ring-gray-600 resize-none"
             />
           </section>
 
           {error && (
-            <p className="text-xs text-red-600 bg-red-50 border border-red-100 rounded-lg px-4 py-2.5">
+            <p className="text-xs text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/20 border border-red-100 dark:border-red-800 rounded-lg px-4 py-2.5">
               {error}
             </p>
           )}
 
           <div className="flex items-center justify-between pt-1 pb-6">
-            <p className="text-xs text-gray-400">
+            <p className="text-xs text-gray-400 dark:text-gray-500">
               {isEditMode
                 ? 'Market price will recalculate if year, make, model, or mileage changed.'
                 : '⚡ Market price will calculate in ~3 seconds'}
@@ -525,7 +531,7 @@ export default function VehicleForm({ vehicleId, initialData }: Props) {
             <div className="flex items-center gap-3">
               <Link
                 href="/dashboard"
-                className="text-sm font-medium border border-gray-200 text-gray-700 px-5 py-2.5 rounded-lg hover:bg-gray-50 transition-colors duration-150"
+                className="text-sm font-medium border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 px-5 py-2.5 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors duration-150"
               >
                 Cancel
               </Link>

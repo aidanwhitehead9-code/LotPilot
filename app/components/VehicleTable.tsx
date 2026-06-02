@@ -197,11 +197,11 @@ export default function VehicleTable({ vehicles }: { vehicles: Vehicle[] }) {
 
   if (vehicles.length === 0) {
     return (
-      <div className="bg-white border border-gray-200 rounded-lg px-8 py-20 text-center">
-        <p className="text-gray-400 text-sm mb-5">No vehicles in your inventory yet.</p>
+      <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-lg px-8 py-20 text-center">
+        <p className="text-gray-400 dark:text-gray-500 text-sm mb-5">No vehicles in your inventory yet.</p>
         <Link
           href="/dashboard/add"
-          className="inline-flex items-center gap-1.5 bg-gray-900 text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-gray-700 transition-colors duration-150"
+          className="inline-flex items-center gap-1.5 bg-gray-900 dark:bg-gray-100 text-white dark:text-gray-900 text-sm font-medium px-4 py-2 rounded-lg hover:bg-gray-700 dark:hover:bg-gray-300 transition-colors duration-150"
         >
           + Add your first vehicle
         </Link>
@@ -211,38 +211,38 @@ export default function VehicleTable({ vehicles }: { vehicles: Vehicle[] }) {
 
   return (
     <>
-      <div className="bg-white border border-gray-200 rounded-lg overflow-hidden">
+      <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-lg overflow-hidden">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-gray-200 bg-gray-50">
-              <th className="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wide">Vehicle</th>
-              <th className="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wide">Miles</th>
-              <th className="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wide">Listed price</th>
-              <th className="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wide">Market avg</th>
-              <th className="text-left px-4 py-3 text-xs font-medium text-gray-500 uppercase tracking-wide">Days</th>
-              <th className="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wide">Action</th>
+            <tr className="border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800">
+              <th className="text-left px-6 py-3 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide">Vehicle</th>
+              <th className="text-left px-6 py-3 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide">Miles</th>
+              <th className="text-left px-6 py-3 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide">Listed price</th>
+              <th className="text-left px-6 py-3 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide">Market avg</th>
+              <th className="text-left px-4 py-3 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide">Days</th>
+              <th className="text-left px-6 py-3 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide">Action</th>
               <th className="w-12" />
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-100">
+          <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
             {vehicles.map(v => (
               <Fragment key={v.id}>
                 {/* Main row */}
                 <tr
                   onClick={() => toggleExpand(v.id)}
-                  className="hover:bg-gray-50 transition-colors duration-100 cursor-pointer"
+                  className="hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors duration-100 cursor-pointer"
                 >
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-3">
                       <span className={`w-2 h-2 rounded-full shrink-0 ${isNoData(v) ? 'bg-gray-300' : dotColor[v.status]}`} />
-                      <span className="font-medium text-gray-900">{vehicleName(v)}</span>
+                      <span className="font-medium text-gray-900 dark:text-gray-100">{vehicleName(v)}</span>
                     </div>
                   </td>
-                  <td className="px-6 py-4 text-gray-500">{formatMileage(v.mileage_km)}</td>
-                  <td className="px-6 py-4 font-medium text-gray-900">{formatPrice(v.listed_price)}</td>
+                  <td className="px-6 py-4 text-gray-500 dark:text-gray-400">{formatMileage(v.mileage_km)}</td>
+                  <td className="px-6 py-4 font-medium text-gray-900 dark:text-gray-200">{formatPrice(v.listed_price)}</td>
 
                   {/* Market avg cell — no-data shows "Set target" inline input */}
-                  <td className="px-6 py-4 text-gray-500">
+                  <td className="px-6 py-4 text-gray-500 dark:text-gray-400">
                     {isNoData(v) ? (
                       editingTargetId === v.id ? (
                         <span className="flex items-center gap-1" onClick={e => e.stopPropagation()}>
@@ -257,19 +257,19 @@ export default function VehicleTable({ vehicles }: { vehicles: Vehicle[] }) {
                                 if (e.key === 'Enter') handleSaveTarget(v)
                                 if (e.key === 'Escape') setEditingTargetId(null)
                               }}
-                              className="pl-5 pr-1.5 py-1 text-xs border border-gray-300 rounded w-24 focus:outline-none focus:ring-1 focus:ring-gray-400"
+                              className="pl-5 pr-1.5 py-1 text-xs border border-gray-300 dark:border-gray-600 rounded w-24 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-1 focus:ring-gray-400 dark:focus:ring-gray-500"
                             />
                           </span>
                           <button
                             onClick={() => handleSaveTarget(v)}
                             disabled={savingOverride[v.id]}
-                            className="text-xs font-medium text-gray-700 border border-gray-200 px-2 py-1 rounded hover:bg-gray-50 transition-colors duration-100 disabled:opacity-50"
+                            className="text-xs font-medium text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-600 px-2 py-1 rounded hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-100 disabled:opacity-50"
                           >
                             {savingOverride[v.id] ? '…' : 'Save'}
                           </button>
                           <button
                             onClick={() => setEditingTargetId(null)}
-                            className="text-xs text-gray-300 hover:text-gray-500 px-1"
+                            className="text-xs text-gray-300 dark:text-gray-600 hover:text-gray-500 dark:hover:text-gray-400 px-1"
                           >
                             ✕
                           </button>
@@ -285,7 +285,7 @@ export default function VehicleTable({ vehicles }: { vehicles: Vehicle[] }) {
                     ) : v.market_price_override ? (
                       <span className="flex items-center gap-1.5">
                         {formatPrice(v.market_price)}
-                        <span className="text-[10px] bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded">manual</span>
+                        <span className="text-[10px] bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 px-1.5 py-0.5 rounded">manual</span>
                       </span>
                     ) : (
                       formatPrice(v.market_price)
@@ -295,13 +295,13 @@ export default function VehicleTable({ vehicles }: { vehicles: Vehicle[] }) {
                   <td className={`px-4 py-4 font-medium tabular-nums ${daysColor(daysOnLot(v.acquired_at))}`}>
                     {daysOnLot(v.acquired_at)}
                   </td>
-                  <td className={`px-6 py-4 font-medium ${isNoData(v) ? 'text-gray-300' : actionColor[v.status]}`}>
+                  <td className={`px-6 py-4 font-medium ${isNoData(v) ? 'text-gray-300 dark:text-gray-600' : actionColor[v.status]}`}>
                     {getActionLabel(v)}
                   </td>
                   <td className="pr-3 py-4 text-right">
                     <button
                       onClick={e => handleMenuOpen(v, e)}
-                      className="p-1.5 rounded text-gray-300 hover:text-gray-500 hover:bg-gray-100 transition-colors duration-100"
+                      className="p-1.5 rounded text-gray-300 dark:text-gray-600 hover:text-gray-500 dark:hover:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-100"
                       aria-label="Open menu"
                     >
                       <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
@@ -316,22 +316,22 @@ export default function VehicleTable({ vehicles }: { vehicles: Vehicle[] }) {
                 {/* Expandable breakdown panel */}
                 {expandedId === v.id && (
                   <tr>
-                    <td colSpan={7} className="bg-gray-50 border-b border-gray-100">
+                    <td colSpan={7} className="bg-gray-50 dark:bg-gray-800 border-b border-gray-100 dark:border-gray-700">
                       <div className="px-8 py-4">
                         {isFullBreakdown(v.price_breakdown) ? (
                           <div className="flex gap-10">
                             <div className="flex-1 min-w-0">
-                              <div className="flex justify-between items-center text-xs pb-2.5 mb-2.5 border-b border-gray-200">
-                                <span className="text-gray-400">
+                              <div className="flex justify-between items-center text-xs pb-2.5 mb-2.5 border-b border-gray-200 dark:border-gray-700">
+                                <span className="text-gray-400 dark:text-gray-500">
                                   Base price
-                                  <span className="ml-1.5 text-gray-300">· {v.price_breakdown.compCount} comps</span>
+                                  <span className="ml-1.5 text-gray-300 dark:text-gray-600">· {v.price_breakdown.compCount} comps</span>
                                 </span>
-                                <span className="font-medium text-gray-700">{formatPrice(v.price_breakdown.basePrice)}</span>
+                                <span className="font-medium text-gray-700 dark:text-gray-300">{formatPrice(v.price_breakdown.basePrice)}</span>
                               </div>
                               <div className="space-y-1.5">
                                 {v.price_breakdown.breakdown.map((adj, i) => (
                                   <div key={i} className="flex justify-between items-center text-xs">
-                                    <span className="text-gray-500">{adj.label}</span>
+                                    <span className="text-gray-500 dark:text-gray-400">{adj.label}</span>
                                     <span className={
                                       adj.amount > 0 ? 'text-green-600 font-medium' :
                                       adj.amount < 0 ? 'text-red-500 font-medium' :
@@ -343,17 +343,17 @@ export default function VehicleTable({ vehicles }: { vehicles: Vehicle[] }) {
                                 ))}
                               </div>
                             </div>
-                            <div className="w-52 shrink-0 border-l border-gray-200 pl-8 space-y-2">
+                            <div className="w-52 shrink-0 border-l border-gray-200 dark:border-gray-700 pl-8 space-y-2">
                               <div className="flex justify-between text-xs">
-                                <span className="text-gray-500">Suggested price</span>
-                                <span className="font-semibold text-gray-900">{formatPrice(v.price_breakdown.suggestedPrice)}</span>
+                                <span className="text-gray-500 dark:text-gray-400">Suggested price</span>
+                                <span className="font-semibold text-gray-900 dark:text-gray-100">{formatPrice(v.price_breakdown.suggestedPrice)}</span>
                               </div>
                               <div className="flex justify-between text-xs">
-                                <span className="text-gray-500">Your listed price</span>
-                                <span className="font-medium text-gray-700">{formatPrice(v.listed_price)}</span>
+                                <span className="text-gray-500 dark:text-gray-400">Your listed price</span>
+                                <span className="font-medium text-gray-700 dark:text-gray-300">{formatPrice(v.listed_price)}</span>
                               </div>
                               {v.listed_price && (
-                                <div className="pt-2 border-t border-gray-200">
+                                <div className="pt-2 border-t border-gray-200 dark:border-gray-700">
                                   {v.status === 'priced_right' && (
                                     <p className="text-xs font-medium text-green-700">Priced right</p>
                                   )}
@@ -387,13 +387,13 @@ export default function VehicleTable({ vehicles }: { vehicles: Vehicle[] }) {
                                   value={overrideValues[v.id] ?? ''}
                                   onChange={e => setOverrideValues(prev => ({ ...prev, [v.id]: e.target.value }))}
                                   onKeyDown={e => { if (e.key === 'Enter') handleSaveOverride(v) }}
-                                  className="pl-6 pr-2 py-1.5 text-xs border border-gray-200 rounded w-28 focus:outline-none focus:ring-1 focus:ring-gray-300"
+                                  className="pl-6 pr-2 py-1.5 text-xs border border-gray-200 dark:border-gray-600 rounded w-28 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-1 focus:ring-gray-300 dark:focus:ring-gray-500"
                                 />
                               </div>
                               <button
                                 onClick={e => { e.stopPropagation(); handleSaveOverride(v) }}
                                 disabled={savingOverride[v.id]}
-                                className="text-xs font-medium text-gray-700 border border-gray-200 px-3 py-1.5 rounded hover:bg-gray-50 transition-colors duration-100 disabled:opacity-50"
+                                className="text-xs font-medium text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-600 px-3 py-1.5 rounded hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-100 disabled:opacity-50"
                               >
                                 {savingOverride[v.id] ? 'Saving…' : 'Save'}
                               </button>
@@ -403,7 +403,7 @@ export default function VehicleTable({ vehicles }: { vehicles: Vehicle[] }) {
                         ) : v.price_breakdown && 'manualOverride' in v.price_breakdown ? (
                           <div className="space-y-3">
                             <p className="text-xs text-gray-400">
-                              Target price manually set to <span className="font-medium text-gray-600">{formatPrice(v.market_price)}</span>. Update below to change it.
+                              Target price manually set to <span className="font-medium text-gray-600 dark:text-gray-400">{formatPrice(v.market_price)}</span>. Update below to change it.
                             </p>
                             <div className="flex items-center gap-2" onClick={e => e.stopPropagation()}>
                               <span className="text-xs text-gray-500 shrink-0">New target</span>
@@ -415,13 +415,13 @@ export default function VehicleTable({ vehicles }: { vehicles: Vehicle[] }) {
                                   value={overrideValues[v.id] ?? ''}
                                   onChange={e => setOverrideValues(prev => ({ ...prev, [v.id]: e.target.value }))}
                                   onKeyDown={e => { if (e.key === 'Enter') handleSaveOverride(v) }}
-                                  className="pl-6 pr-2 py-1.5 text-xs border border-gray-200 rounded w-28 focus:outline-none focus:ring-1 focus:ring-gray-300"
+                                  className="pl-6 pr-2 py-1.5 text-xs border border-gray-200 dark:border-gray-600 rounded w-28 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-1 focus:ring-gray-300 dark:focus:ring-gray-500"
                                 />
                               </div>
                               <button
                                 onClick={e => { e.stopPropagation(); handleSaveOverride(v) }}
                                 disabled={savingOverride[v.id]}
-                                className="text-xs font-medium text-gray-700 border border-gray-200 px-3 py-1.5 rounded hover:bg-gray-50 transition-colors duration-100 disabled:opacity-50"
+                                className="text-xs font-medium text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-600 px-3 py-1.5 rounded hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-100 disabled:opacity-50"
                               >
                                 {savingOverride[v.id] ? 'Saving…' : 'Update'}
                               </button>
@@ -430,7 +430,7 @@ export default function VehicleTable({ vehicles }: { vehicles: Vehicle[] }) {
 
                         ) : (
                           <p className="text-xs text-gray-400">
-                            Click <span className="font-medium text-gray-600">Refresh pricing</span> to calculate market data for this vehicle.
+                            Click <span className="font-medium text-gray-600 dark:text-gray-400">Refresh pricing</span> to calculate market data for this vehicle.
                           </p>
                         )}
                       </div>
@@ -448,25 +448,25 @@ export default function VehicleTable({ vehicles }: { vehicles: Vehicle[] }) {
         <>
           <div className="fixed inset-0 z-10" onClick={() => setOpenMenu(null)} />
           <div
-            className="fixed z-20 w-44 bg-white border border-gray-200 rounded-lg py-1"
+            className="fixed z-20 w-44 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-lg py-1 shadow-sm"
             style={{ top: openMenu.pos.top, right: openMenu.pos.right }}
           >
             <Link
               href={`/dashboard/edit/${openMenu.vehicle.id}`}
               onClick={() => setOpenMenu(null)}
-              className="w-full text-left px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 transition-colors duration-100 block"
+              className="w-full text-left px-4 py-2.5 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors duration-100 block"
             >
               Edit
             </Link>
             <button
               onClick={() => { setOpenMenu(null); setConfirm({ type: 'sold', vehicle: openMenu.vehicle }) }}
-              className="w-full text-left px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 transition-colors duration-100"
+              className="w-full text-left px-4 py-2.5 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors duration-100"
             >
               Mark as sold
             </button>
             <button
               onClick={() => { setOpenMenu(null); setConfirm({ type: 'delete', vehicle: openMenu.vehicle }) }}
-              className="w-full text-left px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition-colors duration-100"
+              className="w-full text-left px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors duration-100"
             >
               Delete
             </button>
@@ -477,17 +477,17 @@ export default function VehicleTable({ vehicles }: { vehicles: Vehicle[] }) {
       {/* Confirmation modal */}
       {confirm && (
         <div className="fixed inset-0 bg-black/20 z-50 flex items-center justify-center p-4">
-          <div className="bg-white border border-gray-200 rounded-lg px-6 py-5 max-w-sm w-full">
+          <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-lg px-6 py-5 max-w-sm w-full">
             {confirm.type === 'sold' ? (
               <>
-                <p className="text-sm font-semibold text-gray-900 mb-2">Mark as sold?</p>
-                <p className="text-sm text-gray-500 mb-6">
-                  <span className="font-medium text-gray-700">{vehicleName(confirm.vehicle)}</span> will be
+                <p className="text-sm font-semibold text-gray-900 dark:text-gray-100 mb-2">Mark as sold?</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400 mb-6">
+                  <span className="font-medium text-gray-700 dark:text-gray-300">{vehicleName(confirm.vehicle)}</span> will be
                   removed from your active inventory.
                 </p>
                 <div className="flex justify-end gap-3">
                   <button onClick={() => setConfirm(null)} disabled={mutating}
-                    className="text-sm font-medium border border-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-50 transition-colors duration-150 disabled:opacity-50">
+                    className="text-sm font-medium border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 px-4 py-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors duration-150 disabled:opacity-50">
                     Cancel
                   </button>
                   <button onClick={handleSold} disabled={mutating}
@@ -498,14 +498,14 @@ export default function VehicleTable({ vehicles }: { vehicles: Vehicle[] }) {
               </>
             ) : (
               <>
-                <p className="text-sm font-semibold text-gray-900 mb-2">Delete permanently?</p>
-                <p className="text-sm text-gray-500 mb-6">
-                  <span className="font-medium text-gray-700">{vehicleName(confirm.vehicle)}</span> will be
+                <p className="text-sm font-semibold text-gray-900 dark:text-gray-100 mb-2">Delete permanently?</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400 mb-6">
+                  <span className="font-medium text-gray-700 dark:text-gray-300">{vehicleName(confirm.vehicle)}</span> will be
                   permanently deleted. This cannot be undone.
                 </p>
                 <div className="flex justify-end gap-3">
                   <button onClick={() => setConfirm(null)} disabled={mutating}
-                    className="text-sm font-medium border border-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-50 transition-colors duration-150 disabled:opacity-50">
+                    className="text-sm font-medium border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 px-4 py-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors duration-150 disabled:opacity-50">
                     Cancel
                   </button>
                   <button onClick={handleDelete} disabled={mutating}

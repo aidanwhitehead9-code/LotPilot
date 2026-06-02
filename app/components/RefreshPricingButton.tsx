@@ -109,7 +109,7 @@ export default function RefreshPricingButton() {
       <button
         onClick={handleRefresh}
         disabled={loading}
-        className="inline-flex items-center gap-2 text-sm font-medium border border-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-50 transition-colors duration-150 disabled:opacity-60"
+        className="inline-flex items-center gap-2 text-sm font-medium border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 px-4 py-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors duration-150 disabled:opacity-60"
       >
         {loading ? (
           <svg className="animate-spin shrink-0" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">

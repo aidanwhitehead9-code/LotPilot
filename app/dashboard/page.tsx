@@ -1,7 +1,9 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 
 export const dynamic = 'force-dynamic'
+export const metadata: Metadata = { title: 'Inventory · LotPilot' }
 import LogoutButton from '@/app/components/LogoutButton'
 import RefreshPricingButton from '@/app/components/RefreshPricingButton'
 import VehicleTable, { type Vehicle } from '@/app/components/VehicleTable'
@@ -9,7 +11,7 @@ import VehicleTable, { type Vehicle } from '@/app/components/VehicleTable'
 export default async function DashboardPage() {
   const supabase = await createClient()
 
-  const [, { data: vehicles }] = await Promise.all([
+  const [{ data: { user } }, { data: vehicles }] = await Promise.all([
     supabase.auth.getUser(),
     supabase
       .from('vehicles')
@@ -18,8 +20,7 @@ export default async function DashboardPage() {
       .order('created_at', { ascending: false }),
   ])
 
-  const dealershipName: string =
-    'AW Motors'
+  const dealershipName = user?.user_metadata?.dealership_name ?? user?.email ?? 'My Dealership'
 
   const list = (vehicles ?? []) as Vehicle[]
   const hasNoData   = (v: Vehicle) => v.price_breakdown !== null && 'noComps' in v.price_breakdown && !v.market_price_override
@@ -35,10 +36,10 @@ export default async function DashboardPage() {
         {/* Header */}
         <div className="flex items-start justify-between mb-8">
           <div>
-            <h1 className="text-2xl font-semibold text-gray-900 tracking-tight">
+            <h1 className="text-2xl font-semibold text-gray-900 dark:text-gray-100 tracking-tight">
               {dealershipName}
             </h1>
-            <p className="text-sm text-gray-500 mt-1">
+            <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
               Inventory Pricing · {list.length} vehicle{list.length !== 1 ? 's' : ''}
             </p>
           </div>
@@ -47,7 +48,7 @@ export default async function DashboardPage() {
             <RefreshPricingButton />
             <Link
               href="/dashboard/add"
-              className="inline-flex items-center gap-1.5 bg-gray-900 text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-gray-700 transition-colors duration-150"
+              className="inline-flex items-center gap-1.5 bg-gray-900 dark:bg-gray-100 text-white dark:text-gray-900 text-sm font-medium px-4 py-2 rounded-lg hover:bg-gray-700 dark:hover:bg-gray-300 transition-colors duration-150"
             >
               + Add vehicle
             </Link>
@@ -56,21 +57,21 @@ export default async function DashboardPage() {
 
         {/* Status cards */}
         <div className="grid grid-cols-4 gap-4 mb-8">
-          <div className="bg-green-50 border border-green-100 rounded-lg px-5 py-4">
-            <p className="text-sm font-medium text-green-700">Priced right</p>
-            <p className="text-3xl font-semibold text-green-800 mt-2">{pricedRight}</p>
+          <div className="bg-green-50 dark:bg-green-900/20 border border-green-100 dark:border-green-800/40 rounded-lg px-5 py-4">
+            <p className="text-sm font-medium text-green-700 dark:text-green-400">Priced right</p>
+            <p className="text-3xl font-semibold text-green-800 dark:text-green-300 mt-2">{pricedRight}</p>
           </div>
-          <div className="bg-amber-50 border border-amber-100 rounded-lg px-5 py-4">
-            <p className="text-sm font-medium text-amber-700">Lower price</p>
-            <p className="text-3xl font-semibold text-amber-800 mt-2">{lower}</p>
+          <div className="bg-amber-50 dark:bg-amber-900/20 border border-amber-100 dark:border-amber-800/40 rounded-lg px-5 py-4">
+            <p className="text-sm font-medium text-amber-700 dark:text-amber-400">Lower price</p>
+            <p className="text-3xl font-semibold text-amber-800 dark:text-amber-300 mt-2">{lower}</p>
           </div>
-          <div className="bg-blue-50 border border-blue-100 rounded-lg px-5 py-4">
-            <p className="text-sm font-medium text-blue-700">Increase price</p>
-            <p className="text-3xl font-semibold text-blue-800 mt-2">{raise}</p>
+          <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-800/40 rounded-lg px-5 py-4">
+            <p className="text-sm font-medium text-blue-700 dark:text-blue-400">Increase price</p>
+            <p className="text-3xl font-semibold text-blue-800 dark:text-blue-300 mt-2">{raise}</p>
           </div>
-          <div className="bg-amber-50 border border-amber-100 rounded-lg px-5 py-4">
-            <p className="text-sm font-medium text-amber-600">Aging (30+ days)</p>
-            <p className="text-3xl font-semibold text-amber-700 mt-2">{aging}</p>
+          <div className="bg-amber-50 dark:bg-amber-900/20 border border-amber-100 dark:border-amber-800/40 rounded-lg px-5 py-4">
+            <p className="text-sm font-medium text-amber-600 dark:text-amber-400">Aging (30+ days)</p>
+            <p className="text-3xl font-semibold text-amber-700 dark:text-amber-300 mt-2">{aging}</p>
           </div>
         </div>
 
