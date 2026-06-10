@@ -27,9 +27,24 @@ export async function middleware(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser()
 
-  if (!user && request.nextUrl.pathname.startsWith('/dashboard')) {
+  const { pathname } = request.nextUrl
+
+  // Unauthenticated — block both dashboard and onboarding
+  if (!user) {
+    if (pathname.startsWith('/dashboard') || pathname.startsWith('/onboarding')) {
+      const url = request.nextUrl.clone()
+      url.pathname = '/login'
+      return NextResponse.redirect(url)
+    }
+    return supabaseResponse
+  }
+
+  const planStatus = user.user_metadata?.plan_status
+
+  // Authenticated but no active plan — block dashboard, send to onboarding
+  if (pathname.startsWith('/dashboard') && planStatus !== 'active') {
     const url = request.nextUrl.clone()
-    url.pathname = '/login'
+    url.pathname = '/onboarding/plan'
     return NextResponse.redirect(url)
   }
 
@@ -37,5 +52,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/dashboard/:path*'],
+  matcher: ['/dashboard/:path*', '/onboarding/:path*'],
 }
