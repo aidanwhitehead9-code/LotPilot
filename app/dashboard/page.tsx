@@ -4,7 +4,6 @@ import { createClient } from '@/lib/supabase/server'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = { title: 'Inventory · LotPilot' }
-import LogoutButton from '@/app/components/LogoutButton'
 import RefreshPricingButton from '@/app/components/RefreshPricingButton'
 import VehicleTable, { type Vehicle } from '@/app/components/VehicleTable'
 
@@ -44,7 +43,6 @@ export default async function DashboardPage() {
             </p>
           </div>
           <div className="flex items-center gap-3">
-            <LogoutButton />
             <RefreshPricingButton />
             <Link
               href="/dashboard/add"
